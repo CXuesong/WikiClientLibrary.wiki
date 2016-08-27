@@ -13,5 +13,5 @@ Well, I'm not pretty sure about this. But the following features are yet to be i
 * [x] class RevisionInfo
     * [x] Enumerate revisions from Page
     * [ ] Get revision from rvid
-    * [ ] Revision diff (Maybe in HTML format is enough, because this can be got via API.)
+    * [ ] Revision diff (Maybe in HTML format is enough, because this can be got via API. Or we need to find an apprach to compare two strings locally.)
 * more?
