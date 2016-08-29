@@ -8,8 +8,8 @@ Well, I'm not pretty sure about this. But the following features are yet to be i
 * [x] class Page
     * [x] Show protection status
     * [ ] Protect
-    * [ ] IsDisambiguationPage property (Working)
-    * [ ] RedirectionTarget property
+    * [x] IsDisambiguationPage
+    * [x] RedirectionTarget
 * [x] class Category : Page
 * [ ] class File : Page
 * [x] class RevisionInfo
