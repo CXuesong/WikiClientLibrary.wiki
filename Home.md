@@ -11,7 +11,7 @@ Well, I'm not pretty sure about this. But the following features are yet to be i
     * [x] IsDisambiguationPage
     * [x] RedirectionTarget
 * [x] class Category : Page
-* [ ] class File : Page
+* [x] class File : Page
 * [x] class RevisionInfo
     * [x] Enumerate revisions from Page
     * [x] Get revision from rvid
