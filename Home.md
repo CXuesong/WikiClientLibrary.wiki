@@ -7,13 +7,13 @@ Well, I'm not pretty sure about this. But the following features are yet to be i
 
 * [x] class Page
     * [x] Show protection status
-    * [ ] Protect
+    * [ ] Protect  [Maybe later]
     * [x] IsDisambiguationPage
     * [x] RedirectionTarget
 * [x] class Category : Page
 * [ ] class File : Page
 * [x] class RevisionInfo
     * [x] Enumerate revisions from Page
-    * [ ] Get revision from rvid
+    * [x] Get revision from rvid
     * [ ] Revision diff (Maybe in HTML format is enough, because this can be got via API. Or we need to find an apprach to compare two strings locally.)
 * more?
