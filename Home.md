@@ -1,6 +1,6 @@
 Welcome to the WikiClientLibrary wiki!
 
-Most of the demonstration is listed in [README.md](https://github.com/CXuesong/WikiClientLibrary/blob/master/README.md).
+Most of the demonstration are listed in [README.md](https://github.com/CXuesong/WikiClientLibrary/blob/master/README.md).
 
 If you have any comments or suggestions, feel free to open an Issue or leave me a message on [This blog page](http://cxuesong.com/archives/747).
 
