@@ -2,7 +2,7 @@ Welcome to the WikiClientLibrary wiki!
 
 Most of the demonstration is listed in [README.md](https://github.com/CXuesong/WikiClientLibrary/blob/master/README.md).
 
-If you have any comments or suggestions, feel free to open an Issue leave me a message on [This blog page](http://cxuesong.com/archives/747).
+If you have any comments or suggestions, feel free to open an Issue or leave me a message on [This blog page](http://cxuesong.com/archives/747).
 
 ## Roadmap
 Well, I'm not pretty sure about this. But the following features are yet to be implemented.
