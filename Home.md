@@ -17,5 +17,5 @@ Well, I'm not pretty sure about this. But the following features are yet to be i
 * [x] class RevisionInfo
     * [x] Enumerate revisions from Page
     * [x] Get revision from rvid
-    * [ ] Revision diff (Maybe in HTML format is enough, because this can be got via API. Or we need to find an apprach to compare two strings locally.)
+    * [ ] Revision diff <s>(Maybe in HTML format is enough, because this can be got via API. Or we need to find an apprach to compare two strings locally.)</s> DiffMatchPatch is a good choice. See `WikiEdit` among my other repositories.
 * more?
