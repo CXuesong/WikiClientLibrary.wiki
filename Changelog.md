@@ -1,3 +1,8 @@
+# Major changes since `v0.3-alpha`
+## New features
+
+## Fixed bugs
+
 # Major changes since `v0.2-alpha`
 * Compatible with MW 1.28 .
 
