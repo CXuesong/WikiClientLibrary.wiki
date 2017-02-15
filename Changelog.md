@@ -7,7 +7,7 @@
 
 ## Fixed bugs
 * Fixed the bug in `RequestHelper.EnumRevisionsAsync` that it won't enumerate any revisions. (95c59c54e3db54292d1e7dcb3555f08a9c451f2f)
-* `WikiClient` now supports requests with longer body. (015840ba19818c76119c676f2619f4afcc1f3c18)
+* `WikiClient` now supports requests with longer body (namely, more than 65520 characters). (015840ba19818c76119c676f2619f4afcc1f3c18)
 
 # Major changes since `v0.1-alpha`
 ## New features
