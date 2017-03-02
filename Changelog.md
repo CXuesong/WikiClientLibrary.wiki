@@ -4,7 +4,7 @@
 * Downgraded System.Interactive.Async from 3.1.x to 3.0.0 due to [Issue#299](https://github.com/Reactive-Extensions/Rx.NET/issues/299) on Rx.NET. Sadly I come across unsolvable `FileNotFoundException` (Cannot find System.Interactive.Async of version 3.0.0, even when I was using 3.1.x) with `UnitTestProject1`. Hope they will ameliorate it in a later release.
 
 ## New features
-* Automatic [account assertion](https://www.mediawiki.org/wiki/API:Assert) for logged-in users/bots. You won't need to worry about accidentally lose your logged-in status.
+* Automatic [account assertion](https://www.mediawiki.org/wiki/API:Assert) for logged-in users/bots. You won't need to worry about accidentally losing your logged-in status.
 * Basic wiki family (a set of wiki sites) support. You can resolve interwiki links using `WikiLink.ParseAsync` with `WikiFamily` class.
 
 ## Removed members
