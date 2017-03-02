@@ -1,3 +1,9 @@
+# Major changes since `v0.4-alpha`
+
+## New features
+
+## Fixed bugs
+
 # Major changes since `v0.3-alpha`
 * Retargeted the package to [.NET Standard 1.1](https://github.com/dotnet/standard/blob/master/docs/faq.md)
     * If you feel uncomfortable about this, please open an issue.
