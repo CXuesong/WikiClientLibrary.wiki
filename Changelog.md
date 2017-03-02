@@ -7,8 +7,9 @@
 * Automatic [account assertion](https://www.mediawiki.org/wiki/API:Assert) for logged-in users/bots. You won't need to worry about accidentally losing your logged-in status.
 * Basic wiki family (a set of wiki sites) support. You can resolve interwiki links using `WikiLink.ParseAsync` with `WikiFamily` class.
 
-## Removed members
+# Major interface changes
 * Removed `WikiLink.Interwiki`.
+* Renamed `Site.UserInfo` to `Site.AccountInfo`.
 
 ## Fixed bugs
 * Flow: bugs with JSON response parsing (28cc47b696fff1e4151fd4aa1c63ecaafc6e9ccb, 3ffc3adfde40c27f09ff59b1145692c2d965589e)
