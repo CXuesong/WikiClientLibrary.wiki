@@ -1,12 +1,15 @@
 # Major changes since `v0.3-alpha`
 * Retargeted the package to [.NET Standard 1.1](https://github.com/dotnet/standard/blob/master/docs/faq.md)
-** If you feel uncomfortable about this, please open an issue.
-** Downgraded System.Interactive.Async from 3.1.x to 3.0.0 due to [Issue#299](https://github.com/Reactive-Extensions/Rx.NET/issues/299) on Rx.NET. Sadly I come across unsolvable `FileNotFoundException` (Cannot find System.Interactive.Async of version 3.0.0, even when I was using 3.1.x) with `UnitTestProject1`. Hope they will ameliorate it in a later release.
+    * If you feel uncomfortable about this, please open an issue.
+* Downgraded System.Interactive.Async from 3.1.x to 3.0.0 due to [Issue#299](https://github.com/Reactive-Extensions/Rx.NET/issues/299) on Rx.NET. Sadly I come across unsolvable `FileNotFoundException` (Cannot find System.Interactive.Async of version 3.0.0, even when I was using 3.1.x) with `UnitTestProject1`. Hope they will ameliorate it in a later release.
+
 ## New features
 * Automatic [account assertion](https://www.mediawiki.org/wiki/API:Assert) for logged-in users/bots. You won't need to worry about accidentally lose your logged-in status.
 * Basic wiki family (a set of wiki sites) support. You can resolve interwiki links using `WikiLink.ParseAsync` with `WikiFamily` class.
+
 ## Removed members
 * Removed `WikiLink.Interwiki`.
+
 ## Fixed bugs
 * Flow: bugs with JSON response parsing (28cc47b696fff1e4151fd4aa1c63ecaafc6e9ccb, 3ffc3adfde40c27f09ff59b1145692c2d965589e)
 
