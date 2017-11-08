@@ -12,7 +12,11 @@
 Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator classes in Wiki Client Library:
 
 * [Query continuations](https://www.mediawiki.org/wiki/API:Query#Continuing_queries) are carried out automatically by WCL. You just need to keep enumerating. WCL will request for more results from server when necessary.
-* Choose a proper `PaginationSize`. It decides (at most) how many items are to be fetched from server in one MediaWiki API request. So for example, if you are working with top 50 items from `RecentChangesGenerator`, you might choose 50 rather than 10 (by default) as `PaginationSize` value, so they will all be fetched at once.
+* Choose a proper `PaginationSize`. It decides (at most) how many items are to be fetched from server in one MediaWiki API request. So for example, if you are working with top 50 items from `RecentChangesGenerator`, you might choose 50 rather than 10 (by default) as `PaginationSize` value, so they will all be fetched at one time.
+* The maximum value of allowed `PaginationSize` is usually 500 for normal users, and 5000 for users with `api-highlimits` right (typically `bot` and `sysop`).
+    * If you are using `PageQueryOptions.FetchContent` flag with `EnumPagesAsync`, this limit will be lowered to 1/10, i.e. 50 for normal users, and 500 for users with `api-highlimits` right.
+    * If you are using `PageQueryOptions.FetchExcerpt` flag with `EnumPagesAsync`, this limit will be lowered to 10 for normal users, and 20 for users with `api-highlimits` right.
+    * Considering the stability of network traffic, it is advised that you use 50 for typical in-batch `WikiPage` processing. PyWikiBot also uses this value for pagination in site.preload method.
 * A common idiom for fetching a small number of results from the generator
 ```c#
 static async Task ShowRecentChangesAsync()
@@ -35,6 +39,10 @@ static async Task ShowRecentChangesAsync()
         Console.Write("\t");
         Console.WriteLine(i.Comment);
     }
+
+    // When you want to fetch extracts for the pages, it's safe to fetch for no more than
+    // 10 pages at one time.
+    generator.PaginationSize = 10;
     // Gets the latest 50 pages in article and File: namespace that were changed
     // by anonymous users.
     var pages = await generator.EnumPagesAsync(PageQueryOptions.FetchExtract).Take(50).ToList();
