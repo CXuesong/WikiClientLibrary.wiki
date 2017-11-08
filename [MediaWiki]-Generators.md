@@ -17,6 +17,8 @@ Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator c
     * If you are using `PageQueryOptions.FetchContent` flag with `EnumPagesAsync`, this limit will be lowered to 1/10, i.e. 50 for normal users, and 500 for users with `api-highlimits` right.
     * If you are using `PageQueryOptions.FetchExcerpt` flag with `EnumPagesAsync`, this limit will be lowered to 10 for normal users, and 20 for users with `api-highlimits` right.
     * Considering the stability of network traffic, it is advised that you use 50 for typical in-batch `WikiPage` processing. PyWikiBot also uses this value for pagination in site.preload method.
+* Do not forget to chain the returned `IAsyncEnumerator` with `Take(n)` if you are only interested in the top n items in the sequence。
+* And in most cases, do not attempt to revert (`AsyncEnumerator.Reverse`) a sequence returned by WCL, unless you know what you are doing.
 * A common idiom for fetching a small number of results from the generator is as follows.
     * If you are working with a large number of pages, it's recommended that you convert the returned `IAsyncEnumerator` to something like `IObservable` or `ISourceBlock`, or use expanded for-each pattern.
 ```c#
