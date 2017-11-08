@@ -48,7 +48,7 @@ class Program
 
 ## WikiPages
 ### Query
-```
+```c#
 static async Task GetPageInformationAsync()
 {
     var page = new WikiPage(myWikiSite, "france");
@@ -79,3 +79,56 @@ static async Task GetPageInformationAsync()
     }
 }
 ```
+
+### Edit
+```c#
+static async Task EditPageAsync()
+{
+    var page = new WikiPage(myWikiSite, "Project:Sandbox");
+    // If you want to destroy all the content there before you came,
+    // you can UpdateContentAsync without RefreshAsync beforehand.
+    await page.RefreshAsync(PageQueryOptions.FetchContent);
+    page.Content += "\n\nThis is a test.";
+    await page.UpdateContentAsync("Test edit from WCL quick start.", minor: false, bot: true);
+}
+```
+
+### File upload
+```c#
+static async Task UploadFileAsync()
+{
+    // If you are using FilePage, "File:" prefix is assumed by default
+    // You can also write "File:Test.png" without any trouble.
+    var page = new FilePage(myWikiSite, "File:Sandbox.png");
+    using (var s = File.OpenRead("AwesomeImage.png"))
+    {
+        var source = new StreamUploadSource(s);
+        var suppressWarnings = false;
+        RETRY:
+        try
+        {
+            var result = await page.UploadAsync(source, @"{{Information
+|description = Upload test
+|permission = {{Fairuse}}
+}}", suppressWarnings);
+            if (result.ResultCode == UploadResultCode.Warning)
+            {
+                Console.WriteLine(result.Warnings.ToString());
+                Console.WriteLine("Press any key to suppress the warnings and try again.");
+                Console.ReadKey();
+                suppressWarnings = true;
+                goto RETRY;
+            }
+        }
+        catch (OperationFailedException ex)
+        {
+            // Since MW 1.31, if you are uploading the exactly same content to the same title with ignoreWarnings set to true, you will reveive this exception with ErrorCode set to fileexists-no-change.
+            // See https://gerrit.wikimedia.org/r/378702.
+            Console.WriteLine(ex.Message);
+        }
+    }
+}
+```
+
+### Other operations
+You can `MoveAsync` and `DeleteAsync` a page, so long as you have the permission.
