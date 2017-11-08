@@ -1,5 +1,24 @@
 References: https://cxuesong.github.io/WikiClientLibrary/html/bb187659-2e6f-47b2-cb94-22c8936fe011.htm
 
+## How to consume `IWikiListGenerator`-implementation classes
+Most of the `WikiPageGenerator`-derived classes (including `AllPagesGenerator`) implement `IWikiListGenerator<WikiPageStub>`, i.e., `.EnumItemsAsync()` will return a sequence of `WikiPageStub`. If you are only interested in the titles of the pages, consider using `.EnumItemsAsync()` instead of `.EnumPagesAsync()`.
+```c#
+static async Task SearchAsync()
+{
+    Console.Write("Enter your search keyword: ");
+    var generator = new SearchGenerator(myWikiSite, Console.ReadLine())
+    {
+        PaginationSize = 22
+    };
+    // We are only interested in the top 20 items.
+    foreach (var item in await generator.EnumItemsAsync().Take(20).ToList())
+    {
+        Console.WriteLine(item);
+        Console.WriteLine("\t{0}", item.Snippet);
+    }
+}
+```
+
 ## How to consume `IWikiPageGenerator`-implementation classes
 ```c#
 static async Task ShowAllTemplatesAsync()
@@ -31,24 +50,6 @@ static async Task ShowAllTemplatesAsync()
                     break;
             }
         }
-    }
-}
-```
-
-## How to consume `IWikiListGenerator`-implementation classes
-```c#
-static async Task SearchAsync()
-{
-    Console.Write("Enter your search keyword: ");
-    var generator = new SearchGenerator(myWikiSite, Console.ReadLine())
-    {
-        PaginationSize = 22
-    };
-    // We are only interested in the top 20 items.
-    foreach (var item in await generator.EnumItemsAsync().Take(20).ToList())
-    {
-        Console.WriteLine(item);
-        Console.WriteLine("\t{0}", item.Snippet);
     }
 }
 ```
