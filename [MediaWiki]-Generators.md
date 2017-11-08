@@ -12,7 +12,41 @@
 Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator classes in Wiki Client Library:
 
 * [Query continuations](https://www.mediawiki.org/wiki/API:Query#Continuing_queries) are carried out automatically by WCL. You just need to keep enumerating. WCL will request for more results from server when necessary.
-* Choose a proper `PaginationSize`. It decides (at most) how many items are to be fetched from server in one MediaWiki API request. So for example, if you are working with top 50 items from `RecentChangesGenerator`, you might choose 50 as `PaginationSize` value, so they will all be fetched at once.
+* Choose a proper `PaginationSize`. It decides (at most) how many items are to be fetched from server in one MediaWiki API request. So for example, if you are working with top 50 items from `RecentChangesGenerator`, you might choose 50 rather than 10 (by default) as `PaginationSize` value, so they will all be fetched at once.
+* A common idiom for fetching a small number of results from the generator
+```c#
+static async Task ShowRecentChangesAsync()
+{
+    var generator = new RecentChangesGenerator(myWikiSite)
+    {
+        // Choose wisely.
+        PaginationSize = 50,
+        // Configure the generator, e.g. setting filter/sorting criteria
+        NamespaceIds = new[] {BuiltInNamespaces.Main, BuiltInNamespaces.File},
+        AnonymousFilter = PropertyFilterOption.WithProperty
+    };
+    // Gets the latest 50 changes made to article and File: namespace,
+    // by anonymous users.
+    var items = await generator.EnumItemsAsync().Take(50).ToList();
+    foreach (var i in items)
+    {
+        Console.WriteLine(i.Title);
+        // Show revision comments.
+        Console.Write("\t");
+        Console.WriteLine(i.Comment);
+    }
+    // Gets the latest 50 pages in article and File: namespace that were changed
+    // by anonymous users.
+    var pages = await generator.EnumPagesAsync(PageQueryOptions.FetchExtract).Take(50).ToList();
+    foreach (var i in pages)
+    {
+        Console.WriteLine(i.Title);
+        // Show abstract for each revised page.
+        Console.Write("\t");
+        Console.WriteLine(i.Extract);
+    }
+}
+```
 
 ## How to consume `IWikiList`-implementation classes
 ```c#
