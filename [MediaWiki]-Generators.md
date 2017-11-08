@@ -1,4 +1,6 @@
-References: https://cxuesong.github.io/WikiClientLibrary/html/bb187659-2e6f-47b2-cb94-22c8936fe011.htm
+
+## Library references
+* [`WikiClientLibrary.Generators`](https://cxuesong.github.io/WikiClientLibrary/html/bb187659-2e6f-47b2-cb94-22c8936fe011.htm)
 
 ## How to consume `IWikiList`-implementation classes
 ```c#
