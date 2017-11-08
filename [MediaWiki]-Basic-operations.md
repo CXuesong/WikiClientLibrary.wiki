@@ -1,5 +1,10 @@
 The following content applies to the latest prerelease (v0.6.0-intX+)
 
+## Library references
+* [`WikiClientLibrary.Client`](https://cxuesong.github.io/WikiClientLibrary/html/52424576-83b2-0005-6a49-baf422b85da8.htm)
+* [`WikiClientLibrary.Sites`](https://cxuesong.github.io/WikiClientLibrary/html/b65a0a3e-e606-eb37-74f4-defc86afcfaf.htm)
+* [`WikiClientLibrary.Pages`](https://cxuesong.github.io/WikiClientLibrary/html/19ff68a9-68ba-0035-467d-936028a8341c.htm)
+
 ## Connection, login and logout
 Note that for [C# 7.1](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-7-1), you can write `static async Task Main()` for your application entry point.
 ```c#
