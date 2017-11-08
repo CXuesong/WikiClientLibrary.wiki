@@ -1,7 +1,6 @@
 References: https://cxuesong.github.io/WikiClientLibrary/html/bb187659-2e6f-47b2-cb94-22c8936fe011.htm
 
 ## How to consume `IWikiListGenerator`-implementation classes
-Most of the `WikiPageGenerator`-derived classes (including `AllPagesGenerator`) implement `IWikiListGenerator<WikiPageStub>`, i.e., `.EnumItemsAsync()` will return a sequence of `WikiPageStub`. If you are only interested in the titles of the pages, consider using `.EnumItemsAsync()` instead of `.EnumPagesAsync()`.
 ```c#
 static async Task SearchAsync()
 {
@@ -18,6 +17,7 @@ static async Task SearchAsync()
     }
 }
 ```
+Most of the `WikiPageGenerator`-derived classes (including `AllPagesGenerator`) implement `IWikiListGenerator<WikiPageStub>`, i.e., `.EnumItemsAsync()` will return a sequence of `WikiPageStub`. If you are only interested in the titles of the pages, consider using `.EnumItemsAsync()` instead of `.EnumPagesAsync()`.
 
 ## How to consume `IWikiPageGenerator`-implementation classes
 ```c#
