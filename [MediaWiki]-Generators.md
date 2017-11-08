@@ -9,6 +9,11 @@
 * You can use `Rx.NET` package to convert `IAsyncEnumerator<T>` to `IObservable<T>`, if necessary.
 * For now, you can consume the items in `IAsyncEnumerator<T>` sequentially using the expanded for-each pattern. (See `ShowAllTemplatesAsync` method below for example); later when `async for` is introduced into C# 8 (hopefully), you might be able to use `async for each` on `IAsyncEnumerator<T>`.
 
+Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator classes in Wiki Client Library:
+
+* [Query continuations](https://www.mediawiki.org/wiki/API:Query#Continuing_queries) are carried out automatically by WCL. You just need to keep enumerating. WCL will request for more results from server when necessary.
+* Choose a proper `PaginationSize`. It decides (at most) how many items are to be fetched from server in one MediaWiki API request. So for example, if you are working with top 50 items from `RecentChangesGenerator`, you might choose 50 as `PaginationSize` value, so they will all be fetched at once.
+
 ## How to consume `IWikiList`-implementation classes
 ```c#
 static async Task SearchAsync()
