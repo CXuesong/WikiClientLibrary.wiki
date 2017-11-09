@@ -129,3 +129,35 @@ static async Task ShowAllTemplatesAsync()
     }
 }
 ```
+
+## Some more example code
+```c#
+static async Task HelloWikiGenerators()
+{
+    // Create a MediaWiki API client.
+    var wikiClient = new WikiClient();
+    // Create a MediaWiki site instance.
+    var site = await WikiSite.CreateAsync(wikiClient, "https://en.wikipedia.org/w/api.php");
+    // List all pages starting from item "Wiki", without redirect pages.
+    var allpages = new AllPagesGenerator(site)
+    {
+        StartTitle = "Wiki",
+        RedirectsFilter = PropertyFilterOption.WithoutProperty
+    };
+    // Take the first 1000 results
+    var pages = await allpages.EnumPagesAsync().Take(1000).ToList();
+    foreach (var p in pages)
+        Console.WriteLine("{0, -30} {1, 8}B {2}", p, p.ContentLength, p.LastTouched);
+            
+    // List the first 10 subcategories in Category:Cats
+    Console.WriteLine();
+    Console.WriteLine("Cats");
+    var catmembers = new CategoryMembersGenerator(site, "Category:Cats")
+    {
+        MemberTypes = CategoryMemberTypes.Subcategory
+    };
+    pages = await catmembers.EnumPagesAsync().Take(10).ToList();
+    foreach (var p in pages)
+        Console.WriteLine("{0, -30} {1, 8}B {2}", p, p.ContentLength, p.LastTouched);
+}
+```
