@@ -52,6 +52,8 @@ class Program
 ```
 
 ## WikiPages
+In WCL, there are `WikiPage`, `CategoryPage`, and `FilePage`; the last two classes are derived from the first one. Though these different classes are for different namespaces, it's not mandatory. You can use `WikiPage` with a page in `File:` namespace, but in that case, you won't be able to access the corresponding file information. If you want to instantiate a `WikiPage` or its sub-types depending on the page title namespace passed into the constructor, consider using `WikiPage.FromTitle` factory method.
+
 ### Query
 ```c#
 static async Task GetPageInformationAsync()
