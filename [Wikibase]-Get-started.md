@@ -126,3 +126,34 @@ Claims
   P2347 = 116445
   P1225 = 10038395
 ```
+
+## Edit entity
+```c#
+static async Task EditEntityAsync()
+{
+    // To create a new entity, use
+    // var entity = new Entity(myWikiDataSite, EntityType.Item);
+    var entity = new Entity(myWikiDataSite, "Q513");
+    await entity.RefreshAsync(EntityQueryOptions.FetchClaims);
+    var coordinateClaim = entity.Claims["P625"].First();
+    coordinateClaim.MainSnak.DataValue = new WbGlobeCoordinate(45, 12, 0.001, WbUri.Get("http://www.wikidata.org/entity/Q2"));
+
+    // Make a some changes
+    var edits = new List<EntityEditEntry>
+    {
+        // Add or update labels.
+        new EntityEditEntry(nameof(Entity.Aliases), new WbMonolingualText("en", "Test alias")),
+        new EntityEditEntry(nameof(Entity.Descriptions), new WbMonolingualText("en", "Test description")),
+        // Add a cliam
+        new EntityEditEntry(nameof(Entity.Claims), new Claim("P2044")
+        {
+            MainSnak = {DataValue = new WbQuantity(1234, WbUri.Get("http://www.wikidata.org/entity/Q11573"))}
+        }),
+        // Update a claim
+        new EntityEditEntry(nameof(Entity.Claims), coordinateClaim),
+        // Remove a claim
+        new EntityEditEntry(nameof(Entity.Claims), entity.Claims["P948"].Last(), WbEntityEditEntryState.Removed),
+    };
+    await entity.EditAsync(edits, "Test editing an entity.", isBot: true);
+}
+```
