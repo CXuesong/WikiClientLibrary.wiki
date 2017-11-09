@@ -2,6 +2,8 @@ MediaWiki API uses the notion of [lists](https://www.mediawiki.org/wiki/API:List
 
 On the other hand, MediaWiki "generator" uses a list as backend, and generate a sequence of page information (i.e. `WikiPage` in WCL), with optionally included page content. `generator`s are convenient if you are interested in the page information, but it will lose the extra information that can be provided in the corresponding `list`. Note that not all of the MediaWiki lists can be used to feed the generator. `users` and `abusefilters` are the example, which do not generate a sequence of pages, and would be pointless to be used as generator.
 
+For long sequences, MediaWiki API will split the sequences into multiple parts, and client should use [query continuations](https://www.mediawiki.org/wiki/API:Query#Continuing_queries) to ask for the next part. In WCL, continuations are encapsulated in `IAsyncEnumerable<T>`, which will request for more results from server when necessary. You just need to keep enumerating from the returned `IAsyncEnumerable<T>`.
+
 In WCL, lists and generators are represented by classes derived from `WikiList<TItem>` and `WikiPageGenerator<TItem, TPage>`. Note that the latter class is actually derived from the first one, all the `WikiPageGenerator`-derived classes can be used either as list or generator, depending on your needs. 
 
 ## Library references
@@ -17,7 +19,6 @@ In WCL, lists and generators are represented by classes derived from `WikiList<T
 
 Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator classes in Wiki Client Library:
 
-* [Query continuations](https://www.mediawiki.org/wiki/API:Query#Continuing_queries) are carried out automatically by WCL. You just need to keep enumerating. WCL will request for more results from server when necessary.
 * Choose a proper `PaginationSize`. It decides (at most) how many items are to be fetched from server in one MediaWiki API request. So for example, if you are working with top 50 items from `RecentChangesGenerator`, you might choose 50 rather than 10 (by default) as `PaginationSize` value, so they will all be fetched at one time.
 * The maximum value of allowed `PaginationSize` is usually 500 for normal users, and 5000 for users with `api-highlimits` right (typically `bot` and `sysop`).
     * If you are using `PageQueryOptions.FetchContent` flag with `EnumPagesAsync`, this limit will be lowered to 1/10, i.e. 50 for normal users, and 500 for users with `api-highlimits` right.
