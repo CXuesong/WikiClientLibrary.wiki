@@ -101,6 +101,8 @@ static async Task EditPageAsync()
 ```
 
 ### File upload
+Note that the `StreamUploadSource` below can be replaced with any other `WikiUploadSource`-derived classes.
+
 ```c#
 static async Task UploadFileAsync()
 {
@@ -134,6 +136,33 @@ static async Task UploadFileAsync()
             Console.WriteLine(ex.Message);
         }
     }
+}
+```
+
+### Chunked file upload
+Since MediaWiki 1.19+, you can stash a large file by chunks using `ChunkedUploadSource`, before uploading it. The following snippet is taken from the unit test project.
+```c#
+var chunked = new ChunkedUploadSource(site, file.ContentStream) { DefaultChunkSize = 1024 * 4 };
+do
+{
+    var result = await chunked.StashNextChunkAsync();
+    Assert.NotEqual(UploadResultCode.Warning, result.ResultCode);
+    if (result.ResultCode == UploadResultCode.Success)
+    {
+        // Some unit test assertions.
+        Assert.True(result.FileRevision.IsAnonymous);
+        Assert.Equal(file.Sha1, result.FileRevision.Sha1, StringComparer.OrdinalIgnoreCase);
+    }
+} while (!chunked.IsStashed);
+var page = new FilePage(site, "Test image.jpg");
+try
+{
+    await page.UploadAsync(chunked, file.Description, true);
+}
+catch (OperationFailedException ex) when (ex.ErrorCode == "fileexists-no-change")
+{
+    // We cannot suppress this error by setting ignoreWarnings = true.
+    Output.WriteLine(ex.Message);
 }
 ```
 
