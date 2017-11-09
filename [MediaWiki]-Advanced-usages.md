@@ -12,7 +12,7 @@ public WikiSite(
 
 As have mentioned in Getting Started page, you need to wait for the initialization to complete using `await wikiSite.Initialization`, before proceeding with any other operations. If the login failed, you will receive the exception via `Initialization` task.
 
-## Miscellaneous
+## Miscellaneous API
 You can get/set/persist cookies with `WikiClient.CookieContainer` property.
 
 The following APIs have also been taken or partially taken into the library
@@ -22,7 +22,7 @@ The following APIs have also been taken or partially taken into the library
 
 You can search for a valid MediaWiki entry point with `WikiSite.SearchApiEndpointAsync`, given the URL of the website or the URL of a page on it. See `UnitTestProject1.SiteTests.SearchApiEndpointTest` for example.
 
-## Behavior
+## Behaviors
 The following behavior has been implemented
 * Request timeout and retry (`WikiClient`)
 * Throttle before edit/move/delete (`WikiSite.Throttler`)
@@ -30,3 +30,6 @@ The following behavior has been implemented
 The following behavior has yet to be implemented
 * Detect {{inuse}}
 * Detect {{bots}}, {{nobots}}
+
+## Issuing custom JSON request to MediaWiki endpoint
+* You can use `WikiSite.GetJsonAsync` to send custom JSON request. (Note: I'm planning to rename the method to `WikiSite.InvokeMediaWikiApiAsync`)
