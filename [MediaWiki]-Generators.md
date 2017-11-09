@@ -4,7 +4,9 @@ On the other hand, MediaWiki "generator" uses a list as backend, and generate a 
 
 For long sequences, MediaWiki API will split the sequences into multiple parts, and client should use [query continuations](https://www.mediawiki.org/wiki/API:Query#Continuing_queries) to ask for the next part. In WCL, continuations are encapsulated in `IAsyncEnumerable<T>`, which will request for more results from server when necessary. You just need to keep enumerating from the returned `IAsyncEnumerable<T>`.
 
-In WCL, lists and generators are represented by classes derived from `WikiList<TItem>` and `WikiPageGenerator<TItem, TPage>`. Note that the latter class is actually derived from the first one, all the `WikiPageGenerator`-derived classes can be used either as list or generator, depending on your needs. 
+In WCL, lists and generators are represented by classes derived from `WikiList<TItem>` and `WikiPageGenerator<TItem, TPage>`. Note that the latter class is actually derived from the first one, all the `WikiPageGenerator`-derived classes can be used either as list or generator, depending on your needs.
+
+WCL has some implemented generators in `WikiClientLibrary.Generators` namespace. You can also implement your own generator classes if necessary. Please take a look at the library code for reference.
 
 ## Library references
 * [`WikiClientLibrary.Generators`](https://cxuesong.github.io/WikiClientLibrary/html/bb187659-2e6f-47b2-cb94-22c8936fe011.htm)
