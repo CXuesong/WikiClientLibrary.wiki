@@ -160,3 +160,33 @@ static async Task EditEntityAsync()
     await entity.EditAsync(edits, "Test editing an entity.", isBot: true);
 }
 ```
+
+## Flavor with generators
+The following example enumerates the entities from `Q1` to the end. Note that the pages are sorted in alphabetical order, so the second item might be something like `Q10` rather than `Q10`.
+
+```c#
+static async Task EnumerateEntitiesAsync()
+{
+    var generator = new AllPagesGenerator(myWikiDataSite)
+    {
+        StartTitle = "Q1",
+        PaginationSize = 50
+    };
+    using (var enumerator = generator.EnumItemsAsync().Buffer(50).GetEnumerator())
+    {
+        while (await enumerator.MoveNext())
+        {
+            var pageStubs = enumerator.Current;
+            var entities = pageStubs.Select(stub => new Entity(myWikiDataSite, stub.Title)).ToArray();
+            await entities.RefreshAsync(EntityQueryOptions.FetchLabels);
+            foreach (var entity in entities)
+            {
+                Console.WriteLine("{0} ({1})", entity.Labels["en"], entity.Id);
+            }
+            Console.WriteLine("Esc to exit, any other key for next page.");
+            if (Console.ReadKey().Key == ConsoleKey.Escape)
+                break;
+        }
+    }
+}
+```
