@@ -8,6 +8,8 @@ For long sequences, MediaWiki API will split the sequences into multiple parts, 
 
 In WCL, lists and generators are represented by classes derived from `WikiList<TItem>` and `WikiPageGenerator<TItem, TPage>`. Note that the latter class is actually derived from the first one, all the `WikiPageGenerator`-derived classes can be used either as list or generator, depending on your needs. In WCL, list-like properties of a page and their corresponding generators are represented by classes derived from `WikiPagePropertyGenerator<TItem, TPage>`, which is derived from `WikiPagePropertyList<TItem>`.
 
+![wcl-generator-classes](https://github.com/CXuesong/WikiClientLibrary/blob/master/DocumentationProject/images/wcl-generator-classes.png)
+
 WCL has some implemented generators in `WikiClientLibrary.Generators` namespace. You can also implement your own generator classes if necessary. Please take a look at the library code for reference.
 
 ## Library references
