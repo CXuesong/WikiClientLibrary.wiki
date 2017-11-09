@@ -9,3 +9,4 @@ This wiki contains general introduction for WCL, as well as some example code. I
 ## See also
 * [Library References](https://cxuesong.github.io/WikiClientLibrary) (latest prerelease)
 * [Releases](https://github.com/CXuesong/WikiClientLibrary/releases)
+* [WCL on Gitter](https://gitter.im/WikiClientLibrary)
