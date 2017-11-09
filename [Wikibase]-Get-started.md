@@ -1,5 +1,7 @@
 [Wikibase](https://www.mediawiki.org/wiki/Wikibase) is the software that enables MediaWiki to store structured data or access data that is stored in a structured data repository, consisting of two MediaWiki extensions, Wikibase Repository and Wikibase Client. [Wikidata](https://www.wikidata.org/) uses Wikibase as foundation.
 
+For basic concepts used in Wikibase, see [mw:Wikibase/API#Wikibase and Wikidata](https://www.mediawiki.org/wiki/Wikibase/API#Wikibase_and_Wikidata).
+
 ## Library references
 * [`WikiClientLibrary.Wikibase`](https://cxuesong.github.io/WikiClientLibrary/html/3f584f14-5cfc-f95f-3502-e2d209701d93.htm)
 * [`WikiClientLibrary.Wikibase.DataTypes`](https://cxuesong.github.io/WikiClientLibrary/html/3e58864a-43d9-3915-144c-45595c63c034.htm)
@@ -128,6 +130,7 @@ Claims
 ```
 
 ## Edit entity
+You can make multiple edits to the same entity in one API request. Note that the granularity for claim editing is one whole `Claim` object.
 ```c#
 static async Task EditEntityAsync()
 {
