@@ -140,7 +140,7 @@ static async Task UploadFileAsync()
 ```
 
 ### Chunked file upload
-Since MediaWiki 1.19+, you can stash a large file by chunks using `ChunkedUploadSource`, before uploading it. The following snippet is taken from the unit test project.
+Since MediaWiki 1.19+, you can stash a large file to the server by chunks using `ChunkedUploadSource`, before uploading it. The following snippet is taken from the unit test project.
 ```c#
 var chunked = new ChunkedUploadSource(site, file.ContentStream) { DefaultChunkSize = 1024 * 4 };
 do
