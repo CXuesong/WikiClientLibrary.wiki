@@ -1,5 +1,9 @@
 [StructuredDiscussions](https://www.mediawiki.org/wiki/Extension:StructuredDiscussions) (previously known as "Flow") is an extension for discussions on MediaWiki site.
 
+WCL provides access to most of the functionalities in Flow. See library reference for more actions supported.
+
+For how to work with `IAsyncEnumerable<T>`, see [Generators#How to work with IAsyncEnumerable<T>](https://github.com/CXuesong/WikiClientLibrary/wiki/%5BMediaWiki%5D-Generators#how-to-work-with-iasyncenumerablet).
+
 ## Library references
 * [`WikiClientLibrary.Flow`](https://cxuesong.github.io/WikiClientLibrary/html/24d308af-b1ee-cf7d-92a2-417d4d89d36f.htm)
 
