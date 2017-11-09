@@ -1,3 +1,6 @@
+MediaWiki API uses the notation of (lists)[https://www.mediawiki.org/wiki/API:Lists] and (generators)[https://www.mediawiki.org/wiki/API:Query#Generators] to represent a (long) sequence of items. E.g. `allpages`, `categorymembers`, `revisions`, etc. Usually the items in a MediaWiki "list" contain page ID, title, and namespace ID of each page (i.e. `WikiPageStub` in WCL). For some lists such as `recentchanges`, etc., the items will also contain extra information like timestamp of the change, user name made the change, and so on.
+
+On the other hand, MediaWiki `generator` uses a `list` as backend, and generate a sequence of page information (i.e. `WikiPage`), with optionally included page content. `generator`s are convenient if you are interested in the page information, but it will lose the extra information that can be provided in the corresponding `list`.
 
 ## Library references
 * [`WikiClientLibrary.Generators`](https://cxuesong.github.io/WikiClientLibrary/html/bb187659-2e6f-47b2-cb94-22c8936fe011.htm)
