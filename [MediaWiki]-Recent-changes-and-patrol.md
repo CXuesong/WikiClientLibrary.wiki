@@ -1,5 +1,5 @@
 ## Prerequisite
-* [MediaWiki] Generators
+* [[ [MediaWiki] Generators ]]
 
 ## Recent changes and patrol
 
