@@ -99,7 +99,8 @@ static async Task ShowRecentChangesAsync()
             new ExtractsPropertyProvider
             {
                 AsPlainText = true,
-                IntroductionOnly = true, MaxSentences = 1
+                IntroductionOnly = true,
+                MaxSentences = 1
             }
         }
     }).Take(50).ToList();
