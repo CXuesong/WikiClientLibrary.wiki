@@ -110,9 +110,6 @@ Note that the `StreamUploadSource` below can be replaced with any other `WikiUpl
 ```c#
 static async Task UploadFileAsync()
 {
-    // If you are using FilePage, "File:" prefix is assumed by default
-    // You can also write "File:Test.png" without any trouble.
-    var page = new FilePage(myWikiSite, "File:Sandbox.png");
     using (var s = File.OpenRead("AwesomeImage.png"))
     {
         var source = new StreamUploadSource(s);
@@ -120,7 +117,7 @@ static async Task UploadFileAsync()
         RETRY:
         try
         {
-            var result = await page.UploadAsync(source, @"{{Information
+            var result = await myWikiSite.UploadAsync("File:Sandbox.png", source, @"{{Information
 |description = Upload test
 |permission = {{Fairuse}}
 }}", suppressWarnings);
@@ -144,9 +141,9 @@ static async Task UploadFileAsync()
 ```
 
 ### Chunked file upload
-Since MediaWiki 1.19+, you can stash a large file to the server by chunks using `ChunkedUploadSource`, before uploading it. The following snippet is taken from the unit test project.
+Since MediaWiki 1.19+, you can stash a large file to the server by chunks using `ChunkedUploadSource`, before uploading it. The following snippet is taken from the unit test project. Note that the default `DefaultChunkSize` is 1024*1024, which is suitable in most cases.
 ```c#
-var chunked = new ChunkedUploadSource(site, file.ContentStream) { DefaultChunkSize = 1024 * 4 };
+var chunked = new ChunkedUploadSource(site, file.ContentStream) { /* DefaultChunkSize = 1024 * 4 */ };
 do
 {
     var result = await chunked.StashNextChunkAsync();
