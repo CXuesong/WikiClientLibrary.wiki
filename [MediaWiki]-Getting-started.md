@@ -1,4 +1,4 @@
-The following content applies to the latest prerelease (v0.6.0-intX+)
+The following content applies to the latest prerelease (v0.6.0-intX2)
 
 ## Library references
 * [`WikiClientLibrary.Client`](https://cxuesong.github.io/WikiClientLibrary/html/52424576-83b2-0005-6a49-baf422b85da8.htm)
@@ -52,32 +52,36 @@ class Program
 ```
 
 ## WikiPages
-In WCL, there are `WikiPage`, `CategoryPage`, and `FilePage`; the last two classes are derived from the first one. Though these different classes are for different namespaces, it's not mandatory. You can use `WikiPage` with a page in `File:` namespace, but in that case, you won't be able to access the corresponding file information. If you want to instantiate a `WikiPage` or its sub-types depending on the page title namespace passed into the constructor, consider using `WikiPage.FromTitle` factory method.
+In WCL, pages on MediaWiki site is represented by `WikiPage`. When you instantiates a `WikiPage`, it contains no information other than the given page title or ID.
 
 ### Query
 ```c#
 static async Task GetPageInformationAsync()
 {
     var page = new WikiPage(myWikiSite, "france");
-    // Fetch information of 1 page from server
+    // Fetch basic information and content of 1 page from server
     await page.RefreshAsync(PageQueryOptions.FetchContent
-                            | PageQueryOptions.FetchGeoCoordinate
                             | PageQueryOptions.ResolveRedirects);
     Console.WriteLine(page.Title);
-    Console.WriteLine(page.PrimaryCoordinate);
     Console.WriteLine(page.Content.Substring(0, 100));
 
     // Suppose you do not know the page is a normal page, category page, or file page.
-    var cat = (CategoryPage)WikiPage.FromTitle(myWikiSite, "Category:Citation templates");
+    var catPage = new WikiPage(myWikiSite, "Category:Citation templates");
     // Only fetch for basic information.
-    await cat.RefreshAsync();
+    await catPage.RefreshAsync();
+    var catInfo = catPage.GetPropertyGroup<CategoryInfoPropertyGroup>();
     // To list the pages under this category, see `generators` and CategoryMembersGenerator
     Console.WriteLine("{0}: {1} members, {2} pages, {3} files, {4} sub-categories",
-        cat, cat.MembersCount, cat.PagesCount, cat.FilesCount, cat.SubcategoriesCount);
+        catPage, catInfo.MembersCount, catInfo.PagesCount, catInfo.FilesCount, catInfo.SubcategoriesCount);
+
+    // Instantiates a page from page ID
+    var pageFromId = new WikiPage(myWikiSite, 12345);
+    await pageFromId.RefreshAsync();
+    Console.WriteLine("Page: {0}, Id: {1}", pageFromId.Title, pageFromId.Id);
 
     // Yes, we can refresh multiple pages in a batch.
     var pages = new[] {"Main Page", "Project:Sandbox", "abcdef"}
-        .Select(title => WikiPage.FromTitle(myWikiSite, title))
+        .Select(title => new WikiPage(myWikiSite, title))
         .ToArray();
     await pages.RefreshAsync();
     foreach (var p in pages)
@@ -92,7 +96,7 @@ static async Task GetPageInformationAsync()
 static async Task EditPageAsync()
 {
     var page = new WikiPage(myWikiSite, "Project:Sandbox");
-    // If you want to destroy all the content there before you came,
+    // If you want to remove all the content there before you came,
     // you can UpdateContentAsync without RefreshAsync beforehand.
     await page.RefreshAsync(PageQueryOptions.FetchContent);
     page.Content += "\n\nThis is a test.";
