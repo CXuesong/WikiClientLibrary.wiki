@@ -66,52 +66,49 @@ Recent changes
 Once you've got an instance of `RecentChangesEntry`, you can patrol it, as long as you have the `patrol` or `autopatrol` right.
 
 ```c#
-static async Task InteractivePatrol()
+static async Task ShowRecentChangesAsync()
 {
-    // Patrol the last unpatrolled change.
-    // Ususally a user should have the patrol right to perform such operation.
-
-    // Create a MediaWiki API client.
-    var wikiClient = new WikiClient();
-    // Create a MediaWiki Site instance.
-    var site = new WikiSite(wikiClient, Input("Wiki site API URL"));
-    await site.Initialization;
-    await site.LoginAsync(Input("User name"), Input("Password"));
-    var rcg = new RecentChangesGenerator(site)
+    var generator = new RecentChangesGenerator(myWikiSite)
     {
-        TypeFilters = RecentChangesFilterTypes.Create,
-        PaginationSize = 5,
-        PatrolledFilter = PropertyFilterOption.WithoutProperty
+        // Choose wisely.
+        PaginationSize = 50,
+        // Configure the generator, e.g. setting filter/sorting criteria
+        NamespaceIds = new[] { BuiltInNamespaces.Main, BuiltInNamespaces.File },
+        AnonymousFilter = PropertyFilterOption.WithProperty
     };
-    // List the first unpatrolled result.
-    var rc = await rcg.EnumItemsAsync().FirstOrDefault();
-    if (rc == null)
+    // Gets the latest 50 changes made to article and File: namespace,
+    // by anonymous users.
+    var items = await generator.EnumItemsAsync().Take(50).ToList();
+    foreach (var i in items)
     {
-        Console.WriteLine("Nothing to patrol.");
-        return;
+        Console.WriteLine(i.Title);
+        // Show revision comments.
+        Console.Write("\t");
+        Console.WriteLine(i.Comment);
     }
-    Console.WriteLine("Unpatrolled:");
-    Console.WriteLine(rc);
-    // Show the involved revisions.
-    if (rc.OldRevisionId > 0 && rc.RevisionId > 0)
+
+    // When you want to fetch extracts for the pages, it's safe to fetch for no more than
+    // 10 pages at one time.
+    generator.PaginationSize = 10;
+    // Gets the latest 50 pages in article and File: namespace that were changed
+    // by anonymous users.
+    var pages = await generator.EnumPagesAsync(new WikiPageQueryProvider
     {
-        var rev = await Revision.FetchRevisionsAsync(site, rc.OldRevisionId, rc.RevisionId).ToList();
-        // Maybe we'll use some 3rd party diff lib
-        Console.WriteLine("Before, RevId={0}, {1}", rev[0].Id, rev[0].TimeStamp);
-        Console.WriteLine(rev[0].Content);
-        Console.WriteLine("After, RevId={0}, {1}", rev[1].Id, rev[1].TimeStamp);
-        Console.WriteLine(rev[1].Content);
-    }
-    else if (rc.RevisionId > 0)
+        Properties =
+        {
+            new ExtractsPropertyProvider
+            {
+                AsPlainText = true,
+                IntroductionOnly = true, MaxSentences = 1
+            }
+        }
+    }).Take(50).ToList();
+    foreach (var i in pages)
     {
-        var rev = await Revision.FetchRevisionAsync(site, rc.RevisionId);
-        Console.WriteLine("RevId={0}, {1}", rev.Id, rev.TimeStamp);
-        Console.WriteLine(rev.Content);
-    }
-    if (Confirm("Mark as patrolled?"))
-    {
-        await rc.PatrolAsync();
-        Console.WriteLine("The change {0} has been marked as patrolled.", (object) rc.Title ?? rc.Id);
+        Console.WriteLine(i.Title);
+        // Show abstract for each revised page.
+        Console.Write("\t");
+        Console.WriteLine(i.GetPropertyGroup<ExtractsPropertyGroup>().Extract);
     }
 }
 ```
