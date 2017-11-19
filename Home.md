@@ -11,6 +11,8 @@ WCL is built on .NET Standard 1.1. For a list of supported platform, see [.NET S
 
 You do not need Visual Studio to try out WCL now. See [my blog post](http://cxuesong.com/archives/944) on working with WCL in [Xamarin Workbooks](https://github.com/Microsoft/workbooks).
 
+There is also a WIP [`PSWikiClient`](https://github.com/CXuesong/PSWikiClient) that gives you a taste of WCL on PowerShell.
+
 ## See also
 * [Library References](https://cxuesong.github.io/WikiClientLibrary) (latest prerelease)
 * [Releases](https://github.com/CXuesong/WikiClientLibrary/releases)
