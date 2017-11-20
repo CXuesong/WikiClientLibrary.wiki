@@ -9,7 +9,7 @@ This wiki contains general introduction for WCL, as well as some example code. I
 ## Prerequisites
 WCL is built on .NET Standard 1.1. For a list of supported platform, see [.NET Standard#.NET implementation support](https://docs.microsoft.com/en-us/dotnet/standard/net-standard#net-implementation-support). Generally speaking, you can consume this package on .NET Core 1.0 / .NET Framework 4.5 or above.
 
-You do not need Visual Studio to try out WCL now. See [my blog post](http://cxuesong.com/archives/944) on working with WCL in [Xamarin Workbooks](https://github.com/Microsoft/workbooks).
+You do not need Visual Studio to try out WCL now. See [these examples](https://github.com/CXuesong/WikiClientLibrary/tree/master/Playground) on working with WCL in [Xamarin Workbooks](https://github.com/Microsoft/workbooks).
 
 There is also a WIP [`PSWikiClient`](https://github.com/CXuesong/PSWikiClient) that gives you a taste of WCL on PowerShell.
 
