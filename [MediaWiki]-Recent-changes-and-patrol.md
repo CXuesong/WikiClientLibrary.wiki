@@ -3,7 +3,7 @@
 
 ## Recent changes and patrol
 
-You can list pages using `RecentChangesGenerator.EnumPagesAsync`, just like other generators, while this generator has another powerful method `RecentChangesGenerator.EnumRecentChangesAsync`, which can generate a sequence of `RecentChangesEntry`, containing the detailed information of each recent change.
+You can list pages using `RecentChangesGenerator.EnumPagesAsync`, just like other generators, while this generator has another powerful method `RecentChangesGenerator.EnumItemsAsync`, which can generate a sequence of `RecentChangesEntry`, containing the detailed information of each recent change.
 
 ```c#
 static async Task HelloRecentChanges()
