@@ -1,6 +1,9 @@
 ## Prerequisites
 * [[ [MediaWiki] Getting started ]]
 
+### Library reference
+* [WikiClientLibrary.Pages.Queries.Properties](https://cxuesong.github.io/WikiClientLibrary/html/164c807c-f9fe-3246-9b34-b9ba10ce49e7.htm)
+
 ## Geographical coordinates (`prop=coordinates`)
 ```c#
 static async Task GetPageGeoCoordinatesAsync()
