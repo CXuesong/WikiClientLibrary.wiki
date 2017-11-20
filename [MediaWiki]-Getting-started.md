@@ -155,10 +155,9 @@ do
         Assert.Equal(file.Sha1, result.FileRevision.Sha1, StringComparer.OrdinalIgnoreCase);
     }
 } while (!chunked.IsStashed);
-var page = new FilePage(site, "Test image.jpg");
 try
 {
-    await page.UploadAsync(chunked, file.Description, true);
+    await site.UploadAsync("Test image.jpg", chunked, file.Description, true);
 }
 catch (OperationFailedException ex) when (ex.ErrorCode == "fileexists-no-change")
 {
