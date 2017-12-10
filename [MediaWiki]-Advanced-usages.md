@@ -12,6 +12,9 @@ public WikiSite(
 
 As have mentioned in Getting Started page, you need to wait for the initialization to complete using `await wikiSite.Initialization`, before proceeding with any other operations. If the login failed, you will receive the exception via `Initialization` task.
 
+## Working with custom HTTP credentials
+In some cases, your MediaWiki site may be protected by certain HTTP authentication layer. To pass in the appropriate credential information, you need to use `WikiClient(HttpMessageHandler handler)` constructor to initialize the `WikiClient`. From here you have a chance to pass in your own `HttpClientHandler` instance. Especially, you may implement `ICredential` interface, and set `HttpClientHandler.Credentials` to it. Then you can create `WikiSite` instances from this `WikiClient`.
+
 ## Miscellaneous API
 You can get/set/persist cookies with `WikiClient.CookieContainer` property.
 
@@ -33,3 +36,4 @@ The following behavior has yet to be implemented
 
 ## Issuing custom JSON request to MediaWiki endpoint
 * You can use `WikiSite.GetJsonAsync` to send custom JSON request. (Note: I'm planning to rename the method to `WikiSite.InvokeMediaWikiApiAsync`)
+
