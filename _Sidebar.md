@@ -1,3 +1,5 @@
+* [[ Home ]]
+
 ## MediaWiki
 * [[ [MediaWiki] Getting started ]]
 * [[ [MediaWiki] Querying for other page properties ]]
