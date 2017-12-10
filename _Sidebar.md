@@ -7,14 +7,14 @@
 * [[ [MediaWiki] Recent changes and patrol ]]
 * [[ [MediaWiki] Advanced usages ]]
 
-# StructuredDiscussions
+## StructuredDiscussions
 * [[ [Flow] Getting started ]]
 
-# Wikia
+## Wikia
 * TBC
 
-# Wikibase
+## Wikibase
 * [[ [Wikibase] Getting started ]]
 
-# Misc
+## Misc
 * [[ [Development] Unit tests ]]
