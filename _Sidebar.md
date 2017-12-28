@@ -15,6 +15,7 @@
 
 ## Wikibase
 * [[ [Wikibase] Getting started ]]
+* [[ [Wikibase] Working with JSON dump ]]
 
 ## Misc
 * [[ [Development] Unit tests ]]
