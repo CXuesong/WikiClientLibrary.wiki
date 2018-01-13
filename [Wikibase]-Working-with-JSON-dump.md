@@ -119,4 +119,40 @@ You can also use `SerializableEntity.WriteTo` to write the JSON serialization in
 ## Enumerate through JSON dump of an array of entities
 To work with a huge JSON dump as exported by `dumpJson.php`, you may use one of the `SerializableEntity.LoadAll` overloads, either to load the array of entities by file name, from `TextReader`, or from `JsonReader`. This method returns `IEnumerable<SerializableEntity>`, so if you plug it into a for-each loop, only the current working entity will be in the memory, making it possible to process a large quantity of entities in a forward-only manner.
 
-[TBC]
+The following code example is taken from [`DataModulesExporter.cs`](https://github.com/crystal-pool/WikibaseClientLite/blob/bf8d51b529ef351e4e2994fb7a0ecdb254509caa/WikibaseClientLite.ModuleExporter/DataModulesExporter.cs#L83-L115) in [`crystal-pool/WikibaseClientLite`](https://github.com/crystal-pool/WikibaseClientLite), where the input JSON dump file will be converted into a set of LUA modules
+
+```c#
+foreach (var entity in SerializableEntity.LoadAll(itemsDumpReader))
+{
+    if (entity.Type == EntityType.Item) items++;
+    else if (entity.Type == EntityType.Property)
+        properties++;
+
+    // Preprocess
+    entity.Labels = FilterMonolingualTexts(entity.Labels, languages);
+    entity.Descriptions = FilterMonolingualTexts(entity.Descriptions, languages);
+    entity.Aliases = FilterMonolingualTexts(entity.Aliases, languages);
+
+    // Persist
+    using (var module = moduleFactory.GetModule(entity.Id))
+    {
+        using (var writer = module.Writer)
+        {
+            WriteProlog(writer, $"Entity: {entity.Id} ({entity.Labels["en"]})");
+            using (var luawriter = new JsonLuaWriter(writer) {CloseOutput = false})
+            {
+                entity.WriteTo(luawriter);
+            }
+
+            WriteEpilog(writer);
+        }
+
+        await module.SubmitAsync($"Export entity {entity.Id}.");
+    }
+
+    if ((items + properties) % 500 == 0)
+    {
+        Logger.Information("Exported LUA modules for {Items} items and {Properties} properties.", items, properties);
+    }
+}
+```
