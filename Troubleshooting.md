@@ -1,4 +1,5 @@
-Listed are some problems you might occur during the journey of development. If you found anything else that could expand this list, feel free to [open an issue](https://github.com/CXuesong/WikiClientLibrary/issues), or [leave me a message on gitter](https://gitter.im/CXuesong/WikiClientLibrary?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)!
+Listed are some problems you might occur during the journey of development. If you found anything else that could expand this list, feel free to [open an issue](https://github.com/CXuesong/WikiClientLibrary/issues), or [leave me a message on Gitter](https://gitter.im/CXuesong/WikiClientLibrary?utm_source=wiki-tr
+)!
 
 ### I'm working with a private wiki, and I cannot login to it.
 See [[ [MediaWiki] Advanced usages#private-wikis ]].
