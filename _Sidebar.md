@@ -1,5 +1,4 @@
 * [[ Home ]]
-* [[ Troubleshooting ]]
 
 ## Common
 * [[ [Common] Logging ]]
@@ -23,3 +22,4 @@
 
 ## Misc
 * [[ [Development] Unit tests ]]
+* [[ Troubleshooting ]]
