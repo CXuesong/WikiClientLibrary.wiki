@@ -17,3 +17,31 @@ Note that this library uses MEL logging scope to provide extra contextual inform
 
 If you are implementing your own scope-enabled `ILogger` types, please take a look at the source code of `BeginScope` in [MS's `ConsoleLogger`](https://github.com/aspnet/Logging/blob/dev/src/Microsoft.Extensions.Logging.Console/ConsoleLogger.cs), or [WCL's 
 `TestOutputLogger`](https://github.com/CXuesong/WikiClientLibrary/blob/master/UnitTestProject1/TestOutputLogger.cs).
+
+The scope-enabled loggers may output some extra information about the context, such as
+```
+Debug: WikiClientLibrary.Sites.WikiSite
+        -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync()
+       Edit: Wikipedia:Sandbox#51235807: Waiting for delay 00:00:05.
+Debug: WikiClientLibrary.Sites.WikiSite
+        -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync() -> Wikipedia -> ::FetchTokenAsyncCore(csrf)
+       Sending request 452849D100000008, SuppressAccountAssertion=True
+Trace: WikiClientLibrary.Client.WikiClient
+        -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync() -> Wikipedia -> ::FetchTokenAsyncCore(csrf) -> WikiClient#17363659 -> ::InvokeAsync(452849D100000008)
+       Initiate request to: https://test2.wikipedia.org/w/api.php.
+Trace: WikiClientLibrary.Client.WikiClient
+        -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync() -> Wikipedia -> ::FetchTokenAsyncCore(csrf) -> WikiClient#17363659 -> ::InvokeAsync(452849D100000008)
+       HTTP 200, elapsed: 00:00:00.3663925
+Debug: WikiClientLibrary.Sites.WikiSite
+        -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync()
+       Sending request 452849D100000007, SuppressAccountAssertion=False
+Trace: WikiClientLibrary.Client.WikiClient
+        -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync() -> WikiClient#17363659 -> ::InvokeAsync(452849D100000007)
+       Initiate request to: https://test2.wikipedia.org/w/api.php.
+Trace: WikiClientLibrary.Client.WikiClient
+        -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync() -> WikiClient#17363659 -> ::InvokeAsync(452849D100000007)
+       HTTP 200, elapsed: 00:00:00.5573600
+Information: WikiClientLibrary.Sites.WikiSite
+              -> Wikipedia -> WikiPage{Wikipedia:Sandbox}::UpdateContentAsync()
+             Edited page. New revid=329827.
+```
