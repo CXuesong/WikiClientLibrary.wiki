@@ -4,4 +4,4 @@ Listed are some problems you might occur during the journey of development. If y
 See [[ [MediaWiki] Advanced usages#private-wikis ]].
 
 ### Unexpected character encountered while parsing value: <.
-Basically this is because WCL receives HTML when it expects JSON response. If it's the first time you come across this exception, please check whether you have used the correct MW API endpoint URL. Note that if the URL provided causes HTTP 301 redirects, client library will usually fail to forward the request to the redirect target.
+Basically this is because WCL receives HTML when it expects JSON response. If it's the first time you come across this exception, please check whether you have used the correct MW API endpoint URL. Note that if the URL provided causes HTTP 301 redirects, client library will usually fail to forward the request to the redirect target (POST request will be converted to GET request, and request body is lost). As for more information, see [#38](https://github.com/CXuesong/WikiClientLibrary/issues/38).
