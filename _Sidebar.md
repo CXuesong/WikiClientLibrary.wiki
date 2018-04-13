@@ -1,8 +1,5 @@
 * [[ Home ]]
 
-## Common
-* [[ [Common] Logging ]]
-
 ## MediaWiki
 * [[ [MediaWiki] Getting started ]]
 * [[ [MediaWiki] Querying for other page properties ]]
@@ -21,5 +18,6 @@
 * [[ [Wikibase] Working with JSON dump ]]
 
 ## Misc
+* [[ [Common] Logging ]]
 * [[ [Development] Unit tests ]]
 * [[ Troubleshooting ]]
