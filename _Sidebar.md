@@ -1,4 +1,5 @@
 * [[ Home ]]
+* [[ Troubleshooting ]]
 
 ## Common
 * [[ [Common] Logging ]]
