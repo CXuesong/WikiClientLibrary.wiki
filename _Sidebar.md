@@ -1,5 +1,8 @@
 * [[ Home ]]
 
+## Common
+* [[ [Common] Logging ]]
+
 ## MediaWiki
 * [[ [MediaWiki] Getting started ]]
 * [[ [MediaWiki] Querying for other page properties ]]
