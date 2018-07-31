@@ -1,4 +1,4 @@
-The following content applies to the latest prerelease (v0.6.0-intX2)
+Applies to: WCL v0.6.0
 
 ## Library references
 * [`WikiClientLibrary.Client`](https://cxuesong.github.io/WikiClientLibrary/html/52424576-83b2-0005-6a49-baf422b85da8.htm)
