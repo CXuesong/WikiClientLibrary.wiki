@@ -169,6 +169,13 @@ catch (OperationFailedException ex) when (ex.ErrorCode == "fileexists-no-change"
 ### Other operations
 You can `MoveAsync` and `DeleteAsync` a page, so long as you have the permission.
 
+## Utilities
+### `WikiPageStub` structure
+If you would like only to determine whether a page exists, the namespace ID of the page, or convert the page title from/to page ID, without querying further information, you may use `WikiPageStub.FromPageTitles` and `WikiPageStub.FromPageIds` static methods.
+
+### `WikiLink` class
+If you would like only to normalize/parse/analyze a given page title consider using `WikiLink.Parse` static method. See [WikiLinkTests.cs](https://github.com/CXuesong/WikiClientLibrary/blob/f4584bba1a839d58115b53b220db4726f3a5cf4c/UnitTestProject1/Tests/WikiLinkTests.cs#L19) for example.
+
 ## Some more example code
 You can find a demo in `ConsoleTestApplication1`. It's also suggested that you take a look at `UnitTestProject1` to find out what can be done with the library.
 
