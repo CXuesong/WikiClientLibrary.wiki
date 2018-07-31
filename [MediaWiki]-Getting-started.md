@@ -52,7 +52,7 @@ class Program
 ```
 
 ## WikiPages
-In WCL, pages on MediaWiki site is represented by `WikiPage`. When you instantiates a `WikiPage`, it contains no information other than the page title or ID given in constructor, until `WikiPage.RefreshAsync` is invoked. Still, you can edit/move/delete the page without invoking `RefreshAsync` beforehand since a page title/ID is sufficient for such operations.
+In WCL, pages on MediaWiki site is represented by [`WikiPage`](https://cxuesong.github.io/WikiClientLibrary/html/583dc53b-c774-680a-2637-8728b39ae9d3.htm). When you instantiates a `WikiPage`, it contains no information other than the page title or ID given in constructor, until `WikiPage.RefreshAsync` is invoked. Still, you can edit/move/delete the page without invoking `RefreshAsync` beforehand since a page title/ID is sufficient for such operations.
 
 ### Query
 ```c#
@@ -105,7 +105,7 @@ static async Task EditPageAsync()
 ```
 
 ### File upload
-Note that the `StreamUploadSource` below can be replaced with any other `WikiUploadSource`-derived classes.
+Note that the [`StreamUploadSource`](https://cxuesong.github.io/WikiClientLibrary/html/23a2531d-6eb6-3e74-9dd1-6276519c36b2.htm) below can be replaced with any other [`WikiUploadSource`](https://cxuesong.github.io/WikiClientLibrary/html/498eddb1-ae17-02ea-c713-f3fc37e533e2.htm)-derived classes.
 
 ```c#
 static async Task UploadFileAsync()
@@ -141,7 +141,7 @@ static async Task UploadFileAsync()
 ```
 
 ### Chunked file upload
-Since MediaWiki 1.19+, you can stash a large file to the server by chunks using `ChunkedUploadSource`, before uploading it. The following snippet is taken from the unit test project. Note that the default `DefaultChunkSize` is 1024*1024, which is suitable in most cases.
+Since MediaWiki 1.19+, you can stash a large file to the server by chunks using [`ChunkedUploadSource`](https://cxuesong.github.io/WikiClientLibrary/html/3796e043-3f85-2133-3611-11334bfa455c.htm), before uploading it. The following snippet is taken from the unit test project. Note that the default `DefaultChunkSize` is 1024*1024 (1MB), which is suitable in most cases.
 ```c#
 var chunked = new ChunkedUploadSource(site, file.ContentStream) { /* DefaultChunkSize = 1024 * 4 */ };
 do
@@ -167,13 +167,13 @@ catch (OperationFailedException ex) when (ex.ErrorCode == "fileexists-no-change"
 ```
 
 ### Other operations
-You can `MoveAsync` and `DeleteAsync` a page, so long as you have the permission.
+You can [`MoveAsync`](https://cxuesong.github.io/WikiClientLibrary/html/e5efc52a-03e2-f2b4-c6ac-8fa5c37c16fa.htm) and [`DeleteAsync`](https://cxuesong.github.io/WikiClientLibrary/html/ca3d4a29-5871-fda7-b851-d4475226ef20.htm) a page, so long as you have the permission.
 
 ## Utilities
-### `WikiPageStub` structure
+### [`WikiPageStub`](https://cxuesong.github.io/WikiClientLibrary/html/8f2b0524-3886-edfe-b667-65da94cb6ade.htm) structure
 If you would like only to determine whether a page exists, the namespace ID of the page, or convert the page title from/to page ID, without querying further information, you may use `WikiPageStub.FromPageTitles` and `WikiPageStub.FromPageIds` static methods.
 
-### `WikiLink` class
+### [`WikiLink`](https://cxuesong.github.io/WikiClientLibrary/html/780bab28-5fe4-953f-92e7-29fa7f764471.htm) class
 If you would like only to normalize/parse/analyze a given page title consider using `WikiLink.Parse` static method. See [WikiLinkTests.cs](https://github.com/CXuesong/WikiClientLibrary/blob/f4584bba1a839d58115b53b220db4726f3a5cf4c/UnitTestProject1/Tests/WikiLinkTests.cs#L19) for example.
 
 ## Some more example code
