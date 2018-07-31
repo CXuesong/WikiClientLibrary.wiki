@@ -12,7 +12,19 @@ Similar to other Wikimedia projects, the MediaWiki API endpoint for Wikidata is 
 * [`WikiClientLibrary.Wikibase.DataTypes`](https://cxuesong.github.io/WikiClientLibrary/html/3e58864a-43d9-3915-144c-45595c63c034.htm)
 
 ## Fetch entity information
-Note that similar to `WikiPage`, you can use `RefreshAsync` extension methods on `IEnumerable<Entity>` to fetch for a batch of entities at one time.
+The following examples assume that you have instantiated a `WikiSite` instance, e.g.
+```c#
+var client = new WikiClient
+{
+    ClientUserAgent = "..."
+};
+var myWikiDataSite = new WikiSite(client, "https://test2.wikipedia.org/w/api.php");
+```
+
+For more information on preparing a `WikiSite` instance, see [[ [MediaWiki] Getting started ]].
+
+Note that similar to `WikiPage`, you can use [`RefreshAsync`](https://cxuesong.github.io/WikiClientLibrary/html/b7f3702f-658a-bd74-9e01-3ddccced0581.htm) extension methods on `IEnumerable<Entity>` to fetch for a batch of entities at one time.
+
 ```c#
 static async Task FetchEntityAsync()
 {
