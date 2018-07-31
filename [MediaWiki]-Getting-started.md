@@ -52,7 +52,7 @@ class Program
 ```
 
 ## WikiPages
-In WCL, pages on MediaWiki site is represented by `WikiPage`. When you instantiates a `WikiPage`, it contains no information other than the given page title or ID.
+In WCL, pages on MediaWiki site is represented by `WikiPage`. When you instantiates a `WikiPage`, it contains no information other than the page title or ID given in constructor, until `WikiPage.RefreshAsync` is invoked. Still, you can edit/move/delete the page without invoking `RefreshAsync` beforehand since a page title/ID is sufficient for such operations.
 
 ### Query
 ```c#
