@@ -6,7 +6,7 @@ Applies to: WCL v0.6.0
 * [`WikiClientLibrary.Pages`](https://cxuesong.github.io/WikiClientLibrary/html/19ff68a9-68ba-0035-467d-936028a8341c.htm)
 
 ## Connection, login and logout
-Note that for [C# 7.1](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-7-1), you can write `static async Task Main()` for your application entry point.
+Note that since [C# 7.1](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-7-1), you can write `static async Task Main()` for your application entry point.
 ```c#
 class Program
 {
