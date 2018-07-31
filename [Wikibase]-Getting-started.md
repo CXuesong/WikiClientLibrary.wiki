@@ -18,7 +18,7 @@ var client = new WikiClient
 {
     ClientUserAgent = "..."
 };
-var myWikiDataSite = new WikiSite(client, "https://test2.wikipedia.org/w/api.php");
+var myWikiDataSite = new WikiSite(client, "https://www.wikidata.org/w/api.php");
 ```
 
 For more information on preparing a `WikiSite` instance, see [[ [MediaWiki] Getting started ]].
