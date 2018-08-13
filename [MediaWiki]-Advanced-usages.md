@@ -35,5 +35,4 @@ The following behavior has yet to be implemented
 * Detect {{bots}}, {{nobots}}
 
 ## Issuing custom JSON request to MediaWiki endpoint
-* You can use `WikiSite.GetJsonAsync` to send custom JSON request. (Note: I'm planning to rename the method to `WikiSite.InvokeMediaWikiApiAsync`)
-
+* You can use [`WikiSite.InvokeMediaWikiApiAsync`](https://cxuesong.github.io/WikiClientLibrary/html/4f608d66-067f-c187-ec35-e7a28a44c5d6.htm) to send your custom MediaWiki API request. This is almost the lowest-level method for invoking MediaWiki API.
