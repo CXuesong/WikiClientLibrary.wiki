@@ -97,7 +97,8 @@ Still, there are some classes implementing `IWikiList<T>` where `T` is something
 * `class SearchGenerator : WikiPageGenerator<SearchResultItem, WikiPage>, IWikiList<SearchResultItem>, IWikiPageGenerator<WikiPage>`
 * `class GeoSearchGenerator : WikiPageGenerator<GeoSearchResultItem, WikiPage>, IWikiList<GeoSearchResultItem>, IWikiPageGenerator<WikiPage>`
 * `class RevisionsGenerator : WikiPagePropertyGenerator<Revision, WikiPage>, IWikiList<Revision>, IWikiPageGenerator<WikiPage>`
-The items These 
+
+This allows these lists, when used with `EnumItems` methods, to provide you more information other than just ID, title, and namespace ID of the pages (in `WikiPageStub`).
 
 ## How to consume `IWikiPageGenerator`-implementation classes
 ```c#
