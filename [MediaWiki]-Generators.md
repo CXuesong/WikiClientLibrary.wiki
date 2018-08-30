@@ -21,7 +21,7 @@ WCL has some implemented generators in `WikiClientLibrary.Generators` namespace.
 
 * You can use all the LINQ extension methods on `IAsyncEnumerator<T>`.
 * You can use `Rx.NET` package to convert `IAsyncEnumerator<T>` to `IObservable<T>`, if necessary.
-* For now, you can consume the items in `IAsyncEnumerator<T>` sequentially using the expanded for-each pattern. (See `ShowAllTemplatesAsync` method below for example); later when `async for` is introduced into C# 8 (hopefully), you might be able to use `async for each` on `IAsyncEnumerator<T>`.
+* For now, you can consume the items in `IAsyncEnumerator<T>` sequentially using the **expanded for-each pattern**. (See [`ShowAllTemplatesAsync`](#how-to-consume-iwikipagegenerator-implementation-classes) method below for example); later when `async for` is introduced into C# 8 (hopefully), you might be able to use `async for each` on `IAsyncEnumerator<T>`.
 
 Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator classes in Wiki Client Library:
 
