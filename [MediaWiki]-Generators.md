@@ -29,9 +29,9 @@ Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator c
 * The maximum value of allowed `PaginationSize` is usually 500 for normal users, and 5000 for users with `api-highlimits` right (typically `bot` and `sysop`).
     * If you are using `PageQueryOptions.FetchContent` flag with `EnumPagesAsync`, this limit will be lowered to 1/10, i.e. 50 for normal users, and 500 for users with `api-highlimits` right.
     * If you are using `PageQueryOptions.FetchExcerpt` flag with `EnumPagesAsync`, this limit will be lowered to 10 for normal users, and 20 for users with `api-highlimits` right.
-    * Considering the stability of network traffic, it is advised that you use 50 for typical in-batch `WikiPage` processing. PyWikiBot also uses this value for pagination in site.preload method.
-* Do not forget to chain the returned `IAsyncEnumerator` with `Take(n)` if you are only interested in the top n items in the sequence。
-* And in most cases, do not attempt to revert or sort a sequence returned by WCL using LINQ methods (e.g. `AsyncEnumerator.Reverse`), unless you know what you are doing. Instead, you can take a look at properties of Generators, which may include such sort options.
+    * Considering the stability of network traffic, it is advised that you use 50 for typical in-batch `WikiPage` processing. [PyWikiBot](https://www.mediawiki.org/wiki/Manual:Pywikibot) also uses this value for default pagination in [`site.preloadpage`](https://github.com/wikimedia/pywikibot/blob/d2022c853f75eb0c9d03a051b35962dfb844bb6a/pywikibot/site.py#L3317) method.
+* Do not forget to chain the returned `IAsyncEnumerator` with `Take(n)` if you are only interested in the top n items in the sequence.
+* And in most cases, do not attempt to revert or sort a sequence returned by WCL using LINQ methods (e.g. `AsyncEnumerator.Reverse`), unless you know what you are doing. Instead, you can take a look at properties of Generators, which may include such options for sorting.
 * A common idiom for fetching a small number of results from the generator is as follows.
     * If you are working with a large number of pages, it's recommended that you convert the returned `IAsyncEnumerator` to something like `IObservable` or `ISourceBlock`, or use expanded for-each pattern.
 ```c#
