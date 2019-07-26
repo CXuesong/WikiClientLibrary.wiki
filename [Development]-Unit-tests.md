@@ -11,30 +11,43 @@ namespace UnitTestProject1
 {
     partial class CredentialManager
     {
-        static partial void LoginCore(WikiSite site)
-        {
-            var url = site.ApiEndpoint;
-          // We'll make changes to test2.wikipedia.org
-            if (url.Contains("wikipedia.org"))
-                Login(site, "Anne", "password" );
-          // We'll make changes to MediaWiki 119 test Wiki
-            else if (url.Contains("wikia.com"))
-                Login(site, "Bob", "password");
-          // Add other login routines if you need to.
-            else if (url.contains("domain.com"))
-                Login(site, "Calla", "password");
-            else
-                throw new NotSupportedException();
-        }
-
         static partial void Initialize()
         {
-          // A place to perform page moving and deleting
-          // You should have the bot or sysop right there
-          DirtyTestsEntryPointUrl = "http://testwiki.domain.com/api.php";
-          // A private wiki API entrypoint, where anonymous
-          // users have no read permission.
-          PrivateWikiTestsEntryPointUrl = null;
+            // A place to perform page moving and deleting
+            // You should have the bot or sysop right there
+            DirtyTestsEntryPointUrl = "https://test2.wikipedia.org/w/api.php";
+            // A private wiki API endpoint, where anonymous
+            // users have no read permission.
+            PrivateWikiTestsEntryPointUrl = null;
+            LoginCoreAsyncHandler = async site =>
+            {
+                var url = site.ApiEndpoint;
+                // See Endpoints.cs for a complete list of MediaWiki sites we are accessing.
+                // We'll make changes to test2.wikipedia.org
+                if (Regex.IsMatch(url, @"(wikipedia|wikidata|beta\.wmflabs)\.org", RegexOptions.IgnoreCase))
+                    await site.LoginAsync("Alice", "password");
+                // We'll make changes to MediaWiki 119 test Wiki
+                else if (Regex.IsMatch(url, @"wikia\.com|wikia\.org|fandom\.com", RegexOptions.IgnoreCase))
+                    await site.LoginAsync("Bob", "password");
+                // Add other login routines if you need to.
+                else if (url.Contains("domain.com"))
+                    await site.LoginAsync("Calla", "password");
+                else
+                    throw new NotSupportedException();
+            };
+            EarlyLoginCoreAsyncHandler = async (client, options) =>
+            {
+                var url = options.ApiEndpoint;
+                WikiSite site = null;
+
+                // We are testing login to wikipedia.org via WikiSite constructor.
+                // Place sensitive information here.
+                if (url.Contains("wikipedia.org"))
+                    site = new WikiSite(client, options, "Alice", "password");
+
+                if (site != null) await site.Initialization;
+                return site;
+            };
         }
     }
 }
