@@ -179,7 +179,7 @@ static async Task EditEntityAsync()
 ```
 
 ## Flavor with generators
-The following example enumerates the entities from `Q1` to the end. Note that the pages are sorted in alphabetical order, so the second item might be something like `Q10` rather than `Q10`.
+The following example enumerates the entities from `Q1` to the end. Note that the pages are sorted in alphabetical order, so the second item might be something like `Q10` rather than `Q2`.
 
 ```c#
 static async Task EnumerateEntitiesAsync()
