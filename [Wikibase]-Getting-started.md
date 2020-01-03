@@ -174,7 +174,7 @@ static async Task EditEntityAsync()
         // Remove a claim
         new EntityEditEntry(nameof(Entity.Claims), entity.Claims["P948"].Last(), WbEntityEditEntryState.Removed),
     };
-    await entity.EditAsync(edits, "Test editing an entity.", isBot: true);
+    await entity.EditAsync(edits, "Test editing an entity.", EntityEditOptions.Bot);
 }
 ```
 
