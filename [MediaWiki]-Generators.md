@@ -17,11 +17,11 @@ WCL has some implemented generators in `WikiClientLibrary.Generators` namespace.
 * [`WikiClientLibrary.Generators.Primitive`](https://cxuesong.github.io/WikiClientLibrary/html/a0dfe5b0-8339-a6b8-c4f9-d0a3468d59c7.htm)
 
 ## How to work with `IAsyncEnumerable<T>`
-[`IAsyncEnumerable<T>`](https://github.com/Reactive-Extensions/Rx.NET/blob/fa1629a1e12a8fc21c95aeff7863425c2485defd/Ix.NET/Source/System.Interactive.Async/IAsyncEnumerable.cs#L17) and [`IAsyncEnumerator<T>`](https://github.com/Reactive-Extensions/Rx.NET/blob/a9a14360314c611be2d8411f6afeb61063d2e56b/Ix.NET/Source/System.Interactive.Async/IAsyncEnumerator.cs#L18) are introduced in `Ix.Async` package as asynchronous counterpart for `IEnumerable<T>` and `IEnumerator<T>`. With `Ix.Async` package, You can consume these asynchronous enumerators in a somewhat similar manner as you are working with ordinary enumerators. 
+[`IAsyncEnumerable<T>`](https://github.com/Reactive-Extensions/Rx.NET/blob/fa1629a1e12a8fc21c95aeff7863425c2485defd/Ix.NET/Source/System.Interactive.Async/IAsyncEnumerable.cs#L17) and [`IAsyncEnumerator<T>`](https://github.com/Reactive-Extensions/Rx.NET/blob/a9a14360314c611be2d8411f6afeb61063d2e56b/Ix.NET/Source/System.Interactive.Async/IAsyncEnumerator.cs#L18) are introduced in `Ix.Async` package as asynchronous counterpart for `IEnumerable<T>` and `IEnumerator<T>`. With `Ix.Async` package, You can consume these asynchronous enumerators in a somewhat similar manner as you are working with ordinary enumerators. Since .NET Core 3.1, [BCL has introduced this interface](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), so you won't need to refer `Ix.Async` package anymore.
 
 * You can use all the LINQ extension methods on `IAsyncEnumerable<T>`.
 * You can use `Rx.NET` package to convert `IAsyncEnumerable<T>` to `IObservable<T>`, if necessary.
-* Since C# 8, you can use [`await foreach`](https://docs.microsoft.com/en-us/archive/msdn-magazine/2019/november/csharp-iterating-with-async-enumerables-in-csharp-8) to iterate through `IAsyncEnumerable<T>` sequences directly.
+* Since C# 8 / .NET Core 3.1, you can use [`await foreach`](https://docs.microsoft.com/en-us/archive/msdn-magazine/2019/november/csharp-iterating-with-async-enumerables-in-csharp-8) to iterate through `IAsyncEnumerable<T>` sequences directly.
     * Before C# 8, you can consume the items in `IAsyncEnumerator<T>` sequentially using the **expanded for-each pattern**. (See [`ShowAllTemplatesAsync`](#how-to-consume-iwikipagegenerator-implementation-classes) method below for example); later when `async for` is introduced into C# 8 (hopefully), you might be able to use `async for each` on `IAsyncEnumerator<T>`.
 
 Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator classes in Wiki Client Library:
@@ -34,7 +34,7 @@ Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator c
 * Do not forget to chain the returned `IAsyncEnumerator` with `Take(n)` if you are only interested in the top n items in the sequence.
 * And in most cases, do not attempt to revert or sort a sequence returned by WCL using LINQ methods (e.g. `AsyncEnumerator.Reverse`), unless you know what you are doing. Instead, you can take a look at properties of Generators, which may include such options for sorting.
 * A common idiom for fetching a small number of results from the generator is as follows.
-    * If you are working with a large number of pages, it's recommended that you convert the returned `IAsyncEnumerator` to something like `IObservable` or `ISourceBlock`, or use expanded for-each pattern.
+    * If you are working with a large number of pages, it's recommended that you convert the returned `IAsyncEnumerator` to something like `IObservable` or `ISourceBlock`, or use `await foreach` or expanded for-each pattern.
 ```c#
 static async Task ShowRecentChangesAsync()
 {
