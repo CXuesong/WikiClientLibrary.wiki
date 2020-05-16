@@ -19,9 +19,10 @@ WCL has some implemented generators in `WikiClientLibrary.Generators` namespace.
 ## How to work with `IAsyncEnumerable<T>`
 [`IAsyncEnumerable<T>`](https://github.com/Reactive-Extensions/Rx.NET/blob/fa1629a1e12a8fc21c95aeff7863425c2485defd/Ix.NET/Source/System.Interactive.Async/IAsyncEnumerable.cs#L17) and [`IAsyncEnumerator<T>`](https://github.com/Reactive-Extensions/Rx.NET/blob/a9a14360314c611be2d8411f6afeb61063d2e56b/Ix.NET/Source/System.Interactive.Async/IAsyncEnumerator.cs#L18) are introduced in `Ix.Async` package as asynchronous counterpart for `IEnumerable<T>` and `IEnumerator<T>`. With `Ix.Async` package, You can consume these asynchronous enumerators in a somewhat similar manner as you are working with ordinary enumerators. 
 
-* You can use all the LINQ extension methods on `IAsyncEnumerator<T>`.
-* You can use `Rx.NET` package to convert `IAsyncEnumerator<T>` to `IObservable<T>`, if necessary.
-* For now, you can consume the items in `IAsyncEnumerator<T>` sequentially using the **expanded for-each pattern**. (See [`ShowAllTemplatesAsync`](#how-to-consume-iwikipagegenerator-implementation-classes) method below for example); later when `async for` is introduced into C# 8 (hopefully), you might be able to use `async for each` on `IAsyncEnumerator<T>`.
+* You can use all the LINQ extension methods on `IAsyncEnumerable<T>`.
+* You can use `Rx.NET` package to convert `IAsyncEnumerable<T>` to `IObservable<T>`, if necessary.
+* Since C# 8, you can use [`await foreach`](https://docs.microsoft.com/en-us/archive/msdn-magazine/2019/november/csharp-iterating-with-async-enumerables-in-csharp-8) to iterate through `IAsyncEnumerable<T>` sequences directly.
+    * Before C# 8, you can consume the items in `IAsyncEnumerator<T>` sequentially using the **expanded for-each pattern**. (See [`ShowAllTemplatesAsync`](#how-to-consume-iwikipagegenerator-implementation-classes) method below for example); later when `async for` is introduced into C# 8 (hopefully), you might be able to use `async for each` on `IAsyncEnumerator<T>`.
 
 Some caveats when consuming the `IAsyncEnumerator<T>` taken out from generator classes in Wiki Client Library:
 
