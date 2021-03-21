@@ -9,7 +9,10 @@ WCL is targeting .NET 5.0 and .NET Standard 2.1. For a list of platform supporti
 
 If you are on any platform versions prior than the ones mentioned above, you may use prior version of the WCL packages. WCL v0.7.x libraries target .NET Standard 1.1 and should support as low as .NET Core 1.0 / .NET Framework 4.5.
 
-You do not need Visual Studio to try out WCL now. See [these examples](https://github.com/CXuesong/WikiClientLibrary/tree/master/Playground) on working with WCL in [Xamarin Workbooks](https://github.com/Microsoft/workbooks).
+## Hands-on experience
+You do not need Visual Studio to try out WCL now.
+* You can try out WCL in [.NET Fiddle](https://dotnetfiddle.net/BbOkeu).
+* See [these examples](https://github.com/CXuesong/WikiClientLibrary/tree/master/Playground) on working with WCL in [Xamarin Workbooks](https://github.com/Microsoft/workbooks).
 
 There is also a WIP [`PSWikiClient`](https://github.com/CXuesong/PSWikiClient) that gives you a taste of WCL on PowerShell.
 
