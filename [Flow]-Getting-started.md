@@ -1,3 +1,6 @@
+> This library will not receive feature updates in the near future since v0.7.5 as [the development of StructuredDiscussion is stalled](https://www.mediawiki.org/wiki/Extension:StructuredDiscussions):
+>> The StructuredDiscussions extension was developed by the Collaboration team at the Wikimedia Foundation. It is still being maintained to fix bugs, but no substantial development on the extension has been done since 2015, other than a rename to "StructuredDiscussions" in September 2017. Development may possibly start again in the future.
+
 [StructuredDiscussions](https://www.mediawiki.org/wiki/Extension:StructuredDiscussions) (previously known as "Flow") is an extension for discussions on MediaWiki site.
 
 WCL provides access to most of the functionalities in Flow. See library reference for more actions supported.
