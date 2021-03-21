@@ -5,8 +5,6 @@ This wiki contains general introduction for WCL, as well as some example code. I
 If you are new to this, consider getting started from [[ [MediaWiki] Getting started ]].
 
 ## Prerequisites
-WCL is built on .NET Standard 1.1. For a list of supported platform, see [.NET Standard#.NET implementation support](https://docs.microsoft.com/en-us/dotnet/standard/net-standard#net-implementation-support). Generally speaking, you can consume this package on .NET Core 1.0 / .NET Framework 4.5 or above.
-
 WCL is targeting .NET 5.0 and .NET Standard 2.1. For a list of platform supporting .NET Standard 2.1, see [.NET Standard#.NET implementation support](https://docs.microsoft.com/en-us/dotnet/standard/net-standard#net-implementation-support). Generally speaking, you can consume this package on .NET Core 3.0 or above.
 
 If you are on any platform versions prior than the ones mentioned above, you may use prior version of the WCL packages. WCL v0.7.x libraries target .NET Standard 1.1 and should support as low as .NET Core 1.0 / .NET Framework 4.5.
