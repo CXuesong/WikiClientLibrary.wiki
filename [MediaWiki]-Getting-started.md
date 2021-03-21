@@ -6,8 +6,9 @@ Applies to: WCL v0.6.0
 * [`WikiClientLibrary.Pages`](https://cxuesong.github.io/WikiClientLibrary/html/19ff68a9-68ba-0035-467d-936028a8341c.htm)
 
 ## Connection, login and logout
-Note that since [C# 7.1](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-7-1), you can write `static async Task Main()` for your application entry point.
-Note that since [C# 9.0](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9), you can leverage [top-level statements](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9#top-level-statements) in order to start a MediaWiki bot really quick.
+* Note that since [C# 7.1](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-7-1), you can write `static async Task Main()` for your application entry point.
+* Note that since [C# 9.0](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9), you can leverage [top-level statements](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9#top-level-statements) in order to start a MediaWiki bot really quick.
+* If you are working with FANDOM / Wikia sites, prefer [`WikiaSite`](https://cxuesong.github.io/WikiClientLibrary/html/5a08dbdf-003a-0446-a91e-cd249a450d28.htm) to `WikiSite` since the former one provides some more Wikia-specific support.
 
 ```c#
 class Program
