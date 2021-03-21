@@ -7,6 +7,8 @@ Applies to: WCL v0.6.0
 
 ## Connection, login and logout
 Note that since [C# 7.1](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-7-1), you can write `static async Task Main()` for your application entry point.
+Note that since [C# 9.0](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9), you can leverage [top-level statements](https://docs.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-9#top-level-statements) in order to start a MediaWiki bot really quick.
+
 ```c#
 class Program
 {
