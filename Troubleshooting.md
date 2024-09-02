@@ -27,4 +27,6 @@ Whenever after a successful login, WCL will refresh the `WikiSite.AccountInfo` o
 
 If you have enabled account assertion with `SiteOptions.AccountAssertion`, your next MediaWiki API request will be very likely to fail.
 
-Usually, such situation is caused by session information loss. Please refer to section "[Failed: Unable to continue login. Your session most likely timed out.](#failed-unable-to-continue-login-your-session-most-likely-timed-out)" for next steps.
+Such situation could be caused by
+* You are logging out on the other `WikiSite` instance with the same API endpoint and the same `WikiClient` instance.
+* Session information loss. Please refer to section "[Failed: Unable to continue login. Your session most likely timed out.](#failed-unable-to-continue-login-your-session-most-likely-timed-out)" for next steps.
