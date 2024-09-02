@@ -17,7 +17,7 @@ ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 
 ## Failed: Unable to continue login. Your session most likely timed out.
 
-This is usually related to Cookie not being correctly set up. When you login to a specific MediaWiki site, the server will often drop several session cookies and expect client to send them back when sending further MediaWiki API requests. While the default constructor of `WikiClient` has ensured to set `HttpClientHandler.UseCookies` to `true` to enable Cookie support, there could be other situations where the Cookie could get lost during communication, such as
+This is usually related to [Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) not being correctly set up. When you login to a specific MediaWiki site, the server will often drop several session cookies and expect client to send them back when sending further MediaWiki API requests. While the default constructor of `WikiClient` has manually set `HttpClientHandler.UseCookies` to `true` to enable Cookies support, there could be other situations where the Cookies could get lost during communication, such as
 
 * There is misconfiguration on the MediaWiki server or the reverse proxy, causing the Cookie domain or security policy mismatch.
 
