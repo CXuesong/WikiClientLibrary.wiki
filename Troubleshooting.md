@@ -21,5 +21,10 @@ This is usually related to [Cookies](https://developer.mozilla.org/en-US/docs/We
 
 * There is misconfiguration on the MediaWiki server or the reverse proxy, causing the Cookie domain or security policy mismatch.
 
+## Login is successful, but you are currently not in "user" group
 
+Whenever after a successful login, WCL will refresh the `WikiSite.AccountInfo` object. Any non-anonymous user should be inside a built-in `"user"` group. When you see this assertion failure from Debugger or Warning message from logger, however, it means the freshly-fetched account information indicates the user is not inside the "user" group. This usually means you are no longer logged in when WCL send the second request to fetch account information.
 
+If you have enabled account assertion with `SiteOptions.AccountAssertion`, your next MediaWiki API request will be very likely to fail.
+
+Usually, such situation is caused by session information loss. Please refer to section "[Failed: Unable to continue login. Your session most likely timed out.](#failed-unable-to-continue-login-your-session-most-likely-timed-out)" for next steps.
